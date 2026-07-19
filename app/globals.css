@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Signature accent — brand blue, constant across both modes.
+     (Variable is still named --color-ignition throughout the codebase —
+     renamed the color value only, to avoid touching every component file.) */
+  --color-ignition: #2563eb;
+  --color-ignition-dim: #2563eb26;
+  --color-approve: #2fbf8f;
+  --color-steel: #5b8def;
+
+  --font-display: var(--font-display-load), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-body-load), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-load), ui-monospace, "SFMono-Regular", monospace;
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-2: #edf1f8;
+  --border: #dde4ef;
+  --text: #10131a;
+  --text-muted: #5b6472;
+  --color-navy: #0b1220;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0b0d;
+  --surface: #15171b;
+  --surface-2: #1b1e23;
+  --border: #26292f;
+  --text: #f4f2ee;
+  --text-muted: #94979f;
+  --color-navy: #f4f2ee;
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: var(--color-ignition);
+  color: white;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-ignition);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bg-app { background: var(--bg); }
+.bg-surface { background: var(--surface); }
+.bg-surface-2 { background: var(--surface-2); }
+.text-app { color: var(--text); }
+.text-muted-app { color: var(--text-muted); }
+.border-app { border-color: var(--border); }
+
+/* Odometer digit strip — signature motif for prices/figures */
+.odometer-digit {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+}
+.odometer-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
